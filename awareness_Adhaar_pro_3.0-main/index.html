@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confusion Hunter - Aadhaar DBT Platform</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Importing Font Awesome for general icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">🛡️ Confusion Hunter</div>
+            
+            <div class="nav-menu">
+                <a class="nav-link" onclick="showPage('home')">Home</a>
+                <a class="nav-link" onclick="showPage('difference')">Difference</a>
+                <a class="nav-link" onclick="showPage('guide')">Guide</a>
+                <a class="nav-link" onclick="showPage('check')">Check</a>
+                <a class="nav-link" onclick="showPage('quiz')">Interactive Quiz</a>
+                <a class="nav-link" onclick="showPage('video')">Videos</a>
+                <a class="nav-link" onclick="showPage('resources')">Resources</a>
+            </div>
+
+            <div class="controls">
+                <button onclick="toggleContrast()">High Contrast</button>
+                <select id="fontSizeSelect" onchange="changeFontSize()">
+                    <option value="16">Normal</option>
+                    <option value="18">Large</option>
+                    <option value="20">X-Large</option>
+                </select>
+                <select id="languageSelect" class="lang-select" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="bn">বাংলা</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="mr">मराठी</option>
+                    <option value="gu">ગુજરાતી</option>
+                    <option value="kn">ಕನ್ನಡ</option>
+                    <option value="ur">اُردو</option>
+                    <option value="or">ଓଡ଼ିଆ</option>
+                    <option value="ml">മലയാളം</option>
+                    <option value="pa">ਪੰਜਾਬੀ</option>
+                    <option value="as">অসমীয়া</option>
+                    <option value="mai">মৈথিলী</option>
+                    <option value="do">डोगरी</option>
+                    <option value="ks">کٲشُر</option>
+                    <option value="ko">कोंकणी</option>
+                    <option value="brx">बोडो</option>
+                    <option value="ne">नेपाली</option>
+                    <option value="sd">سنڌي</option>
+                    <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ</option>
+                    <option value="sa">संस्कृतम्</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Home Page -->
+    <div id="homePage" class="page active">
+        <div class="hero-section">
+            <h1 class="hero-title" data-translate="title">Confusion Hunter</h1>
+            <p class="hero-subtitle" data-translate="subtitle">Understanding Aadhaar Linking vs DBT Seeding</p>
+            
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card" onclick="showPage('guide')">
+                        <h3>📋 Step Guide</h3>
+                        <p data-translate="feature1">Learn DBT seeding process step by step</p>
+                    </div>
+                    <div class="feature-card" onclick="showPage('check')">
+                        <h3>✅ Status Check</h3>
+                        <p data-translate="feature2">Practice checking your DBT status</p>
+                    </div>
+                    <div class="feature-card" onclick="showPage('resources')">
+                        <h3>📚 Resources</h3>
+                        <p data-translate="feature3">Access guides and official links</p>
+                    </div>
+                </div>
+                
+                <button onclick="showPage('difference')" class="btn btn-primary">
+                    Learn the Difference →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Difference Page -->
+    <div id="differencePage" class="page">
+        <div class="container">
+            <h1 class="page-title" data-translate="diffTitle">What's the Difference?</h1>
+            
+            <div class="comparison-grid">
+                <div class="comparison-card red">
+                    <div style="text-align: center; font-size: 3rem;">❌</div>
+                    <h2 class="comparison-title" data-translate="linking">Aadhaar Linking</h2>
+                    <p style="text-align: center; margin-bottom: 1rem;">Just connecting Aadhaar to bank</p>
+                    <ul class="comparison-list">
+                        <li>Needed for **KYC** only</li>
+                        <li>Does **NOT** enable payments (scholarships won't come)</li>
+                        <li>Most students have this, but it's not enough</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-card green">
+                    <div style="text-align: center; font-size: 3rem;">✅</div>
+                    <h2 class="comparison-title" data-translate="seeding">DBT Seeding</h2>
+                    <p style="text-align: center; margin-bottom: 1rem;">Enables government benefits</p>
+                    <ul class="comparison-list">
+                        <li>Needed for **Scholarships/Subsidies** (DBT)</li>
+                        <li>**Must** request and fill mandate form at bank</li>
+                        <li>Enables direct government transfers (NPCI Mapper)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="alert-box">
+                <div style="font-size: 2rem;">⚠️</div>
+                <div>
+                    <p>Key Point: Linking ≠ Seeding!</p>
+                    <p style="font-weight: normal; margin-top: 0.5rem;">Most students have linking done but miss seeding. That's why scholarships fail!</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <button onclick="showPage('guide')" class="btn btn-primary">
+                    Learn How to Enable Seeding →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Guide Page -->
+    <div id="guidePage" class="page">
+        <div class="container">
+            <h1 class="page-title" data-translate="guideTitle">Step-by-Step Guide</h1>
+            
+            <!-- INSERTED VIDEO CONTENT -->
+            <div style="max-width: 800px; margin: 0 auto 2rem;">
+                <p style="text-align: center; margin-bottom: 1rem; color: #374151; font-weight: 600;">🎥 Watch this quick introduction before starting the steps:</p>
+                <div class="video-embed">
+                    <iframe src="https://www.youtube.com/embed/ZPvBNUbcwOI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+            <!-- END INSERTED VIDEO CONTENT -->
+
+            <div class="steps-container">
+                <div class="step-card">
+                    <h3 class="step-title">Step 1: Visit Bank Branch</h3>
+                    <p>Go to your bank branch with your **Aadhaar card** and **passbook**. Clearly ask to speak with someone about **DBT seeding**.</p>
+                </div>
+                
+                <div class="step-card">
+                    <h3 class="step-title">Step 2: Request DBT Seeding (Mandate)</h3>
+                    <p>Tell them: "**I need Aadhaar seeding for Direct Benefit Transfer** and to map my account with NPCI." Fill out the official request/mandate form.</p>
+                </div>
+                
+                <div class="step-card">
+                    <h3 class="step-title">Step 3: Get Confirmation Proof</h3>
+                    <p>Ensure you receive a printed slip, acknowledgment, or a reference number for your DBT seeding request. This is your proof of submission.</p>
+                </div>
+                
+                <div class="step-card">
+                    <h3 class="step-title">Step 4: Verify Status After 48 Hours</h3>
+                    <p>Wait 24-48 hours for the bank to process the request and update the NPCI mapper. Then, verify your status using the official portal or our simulator below!</p>
+                    <button onclick="showPage('check')" class="btn btn-primary" style="margin-top: 1rem;">
+                        Check Status Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Status Check Simulator Page -->
+    <div id="checkPage" class="page">
+        <div class="container" style="max-width: 600px;">
+            <h1 class="page-title" data-translate="checkTitle">DBT Status Simulator</h1>
+            <p style="text-align: center; margin-bottom: 2rem; color: #6b7280;">
+                This tool simulates the process based on common outcomes. **It does not connect to any live government database.**
+            </p>
+            
+            <!-- ADDED OFFICIAL LINK HERE -->
+            <p style="text-align: center; margin-bottom: 1.5rem; color: #374151;">
+                For the **official, live status**, please check the UIDAI portal directly:
+                <a href="https://myaadhaar.uidai.gov.in/bank-seeding-status" target="_blank" style="color: #2563eb; font-weight: 600; text-decoration: underline;">
+                    Check Official UIDAI Status →
+                </a>
+            </p>
+            <!-- END ADDED OFFICIAL LINK -->
+
+            <form id="checkForm" onsubmit="handleCheck(event)" style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 16px rgba(0,0,0,0.1);">
+                <div class="form-group">
+                    <label class="form-label">Bank Account Number</label>
+                    <input type="text" id="accountNumber" class="form-input" placeholder="Enter your full account number (Demo)" required pattern="[0-9]{10,16}">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Last 4 digits of Aadhaar</label>
+                    <input type="text" id="aadhaarLast4" class="form-input" placeholder="Enter last 4 digits (Demo)" required pattern="[0-9]{4}" maxlength="4">
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">
+                    Check Status (Demo)
+                </button>
+            </form>
+            
+            <div id="checkResult"></div>
+        </div>
+    </div>
+
+    <!-- 5. Interactive Quiz Page -->
+    <div id="quizPage" class="page">
+        <div class="container">
+            <h1 class="page-title">Interactive Quiz Platform</h1>
+            <p style="text-align: center; margin-bottom: 2rem; color: #6b7280;">
+                Test your knowledge and track the critical steps for successful DBT seeding.
+            </p>
+            
+            <div class="steps-container">
+                <!-- Progress Tracker -->
+                <div class="step-card">
+                    <h3 class="step-title">📊 Track Your Progress</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" id="progress1" onchange="updateProgress()" style="width: 18px; height: 18px;">
+                            <span>Visit your bank branch</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" id="progress2" onchange="updateProgress()" style="width: 18px; height: 18px;">
+                            <span>Request DBT/Aadhaar seeding</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" id="progress3" onchange="updateProgress()" style="width: 18px; height: 18px;">
+                            <span>Submit required documents</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" id="progress4" onchange="updateProgress()" style="width: 18px; height: 18px;">
+                            <span>Receive confirmation SMS/email</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" id="progress5" onchange="updateProgress()" style="width: 18px; height: 18px;">
+                            <span>Check DBT status online</span>
+                        </label>
+                    </div>
+                    <div id="progressSummary" style="margin-top: 1.5rem; padding: 1rem; background: #e0f2fe; border-radius: 0.5rem; font-weight: 600; color: #0369a1;"></div>
+                </div>
+
+                <!-- DBT/Aadhaar Quiz -->
+                <div class="step-card">
+                    <h3 class="step-title">📝 DBT/Aadhaar Quiz</h3>
+                    <form id="quizForm" onsubmit="submitQuiz(event)" style="margin-top: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">1. What is the *main purpose* of DBT seeding?</label>
+                            <select id="quiz1" class="form-input" required>
+                                <option value="">Select an answer</option>
+                                <option value="a">Linking Aadhaar to bank for KYC only</option>
+                                <option value="b">Making account eligible for government payments</option>
+                                <option value="c">Opening a new bank account</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">2. If your Aadhaar is already 'linked' to your bank, what must you still ensure for DBT benefits?</label>
+                            <select id="quiz2" class="form-input" required>
+                                <option value="">Select an answer</option>
+                                <option value="a">That your name is capitalized correctly</option>
+                                <option value="b">That the bank has submitted the **DBT Mandate** to NPCI</option>
+                                <option value="c">That you have deposited at least ₹500 recently</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Submit Quiz</button>
+                    </form>
+                    <div id="quizResult" style="margin-top: 1rem;"></div>
+                </div>
+
+                <!-- Real-time FAQ Search -->
+                <div class="step-card">
+                    <h3 class="step-title">🔍 Real-time FAQ Search</h3>
+                    <input type="text" id="faqSearch" placeholder="E.g., how long does seeding take? or documents needed" oninput="searchFAQ()" class="form-input" style="margin-top: 1rem;">
+                    <div id="faqResults"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Video Resources Page -->
+    <div id="videoPage" class="page">
+        <div class="container">
+            <h1 class="page-title">Video Resources</h1>
+            <p style="text-align: center; margin-bottom: 2rem; color: #6b7280;">
+                Watch video tutorials for visual, step-by-step guidance on DBT and Aadhaar seeding.
+            </p>
+            <div class="resources-grid">
+                <!-- Video 1 -->
+                <div class="resource-card" onclick="window.open('https://youtu.be/S3zKHpMjraU', '_blank')" style="cursor: pointer;">
+                    <h3 class="resource-title">DBT Link Kaise Kare | NPCI Tutorial</h3>
+                    <div class="video-embed">
+                        <iframe src="https://www.youtube.com/embed/S3zKHpMjraU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <p>Step-by-step tutorial for DBT linking and Aadhaar seeding process.</p>
+                    <a href="https://youtu.be/S3zKHpMjraU" target="_blank" class="btn btn-secondary" style="margin-top: 1rem; display: inline-block; padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="event.stopPropagation()">
+                        Watch on YouTube →
+                    </a>
+                </div>
+                <!-- Video 2 -->
+                <div class="resource-card" onclick="window.open('https://youtu.be/gjPkUF23UTg', '_blank')" style="cursor: pointer;">
+                    <h3 class="resource-title">Aadhaar Seeding & DBT Explained</h3>
+                    <div class="video-embed">
+                        <iframe src="https://www.youtube.com/embed/gjPkUF23UTg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <p>Comprehensive explanation of Aadhaar seeding and DBT concepts.</p>
+                    <a href="https://youtu.be/gjPkUF23UTg" target="_blank" class="btn btn-secondary" style="margin-top: 1rem; display: inline-block; padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="event.stopPropagation()">
+                        Watch on YouTube →
+                    </a>
+                </div>
+                <!-- Video 3 -->
+                <div class="resource-card" onclick="window.open('https://youtu.be/hXcbfXR4Oj4', '_blank')" style="cursor: pointer;">
+                    <h3 class="resource-title">Check DBT Linking Status Online</h3>
+                    <div class="video-embed">
+                        <iframe src="https://www.youtube.com/embed/hXcbfXR4Oj4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <p>Guide to checking your official DBT linking status online.</p>
+                    <a href="https://youtu.be/hXcbfXR4Oj4" target="_blank" class="btn btn-secondary" style="margin-top: 1rem; display: inline-block; padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="event.stopPropagation()">
+                        Watch on YouTube →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Resources Page (Documents Only) -->
+    <div id="resourcesPage" class="page">
+        <div class="container">
+            <h1 class="page-title" data-translate="resourcesTitle">Official Documentation & Resources</h1>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <svg class="resource-icon blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <h3 class="resource-title">Official Portals & Data</h3>
+                    <div class="resource-list">
+                        <a href="https://dbtbharat.gov.in" target="_blank" class="resource-item">
+                            DBT Bharat Portal (Govt. of India)<br>
+                            <span style="font-size: 0.9em; color: #6b7280;">Official scheme details and statistics.</span>
+                        </a>
+                        <a href="https://scholarships.gov.in" target="_blank" class="resource-item">
+                            National Scholarship Portal (NSP)<br>
+                            <span style="font-size: 0.9em; color: #6b7280;">Link to scholarship application and tracking.</span>
+                        </a>
+                        <a href="https://myaadhaar.uidai.gov.in/" target="_blank" class="resource-item">
+                            UIDAI: Check Bank Seeding Status<br>
+                            <span style="font-size: 0.9em; color: #6b7280;">Official link to verify NPCI Mapper status.</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <svg class="resource-icon purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <h3 class="resource-title">Downloadable Guides</h3>
+                    <div class="resource-list">
+                        <a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:8ebdcec4-14d0-4f02-a84d-64346407beef" target="_blank" class="resource-item">
+                            Complete FAQ & Troubleshooting Guide (PDF)<br>
+                            <span style="font-size: 0.9em; color: #6b7280;">All FAQs, bank contacts, and troubleshooting.</span>
+                        </a>
+                        <a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:7cdbf693-f740-43a9-87a8-0b1e112c5372" target="_blank" class="resource-item">
+                            Aadhaar Seeding Bank Form Sample (PDF)<br>
+                            <span style="font-size: 0.9em; color: #6b7280;">Reference for the mandate form to fill at the bank.</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p style="font-weight: bold;">Confusion Hunter - Aadhaar DBT Platform</p>
+        <p style="opacity: 0.8; margin-top: 0.5rem;">Empowering students with DBT clarity</p>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div id="chatWindow" class="chat-window hidden">
+            <div class="chat-header">
+                <div>
+                    <div class="chat-header-title">Confusion Hunter Assistant</div>
+                    <div style="font-size: 0.75rem; opacity: 0.9;">Ask about Aadhaar, Linking, or Seeding</div>
+                </div>
+                <button class="chat-close-btn" onclick="toggleChat()">✕</button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages"></div>
+            
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Ask about Aadhaar and DBT..." onkeypress="handleChatKeypress(event)">
+                <button class="chat-send-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+        
+        <button class="chat-toggle-btn" id="chatToggleBtn" onclick="toggleChat()">💬</button>
+    </div>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
